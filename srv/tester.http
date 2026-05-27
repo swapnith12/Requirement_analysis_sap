@@ -1,0 +1,12 @@
+
+GET http://localhost:4004/odata/v4/AI
+
+
+###
+POST http://localhost:4004/odata/v4/ai/analyzeFS
+Content-Type: application/json
+Accept: application/json
+
+{
+  "documentPath": "./sample-fs.txt"
+}

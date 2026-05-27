@@ -1,0 +1,31 @@
+Functional Specification
+
+Project Name: Automatic Purchase Order Creation
+
+Objective:
+The system should automatically create a Purchase Requisition when stock quantity falls below the reorder level.
+
+Business Requirements:
+1. Monitor material stock every 1 hour.
+2. If stock is below reorder level, create Purchase Requisition.
+3. Automatically determine vendor from source list.
+4. Convert Purchase Requisition into Purchase Order after validation.
+
+Entities:
+- Material Master (MARA)
+- Plant Stock (MARD)
+- Purchase Requisition (EBAN)
+- Purchase Order (EKKO, EKPO)
+- Vendor Master (LFA1)
+
+Validations:
+1. Vendor must not be blocked.
+2. Material must be active.
+3. Duplicate Purchase Requisition should not exist.
+
+Integrations:
+1. SAP MM module
+2. Vendor email notification system
+
+Expected Output:
+Purchase Order should be automatically generated and sent to vendor.

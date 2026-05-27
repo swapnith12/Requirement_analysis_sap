@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# Define extension details from Open VSX
+PUBLISHER="ms-azuretools"
+EXT_NAME="vscode-docker"
+VERSION="latest" # Or specify a version like "1.29.2"
+
+# Construct the download URL
+URL="https://open-vsx.org{PUBLISHER}/${EXT_NAME}/${VERSION}/file/${PUBLISHER}.${EXT_NAME}-${VERSION}.vsix"
+
+echo "Downloading Docker extension .vsix..."
+curl -L "$URL" -o docker-extension.vsix
+
+# Install it using the code CLI tool if available
+if command -v code &> /dev/null; then
+    echo "Installing extension..."
+    code --install-extension docker-extension.vsix
+else
+    echo "Download complete! Please upload 'docker-extension.vsix' manually into your IDE."
+fi
